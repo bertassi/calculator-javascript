@@ -46,7 +46,7 @@
 ## Como rodar localmente
 
 ```bash
-cd /home/eduardo/projects/calculator
+cd /home/eduardo/projects/javascript-calculator
 python3 -m http.server 8000
 ```
 
