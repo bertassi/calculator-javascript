@@ -1,14 +1,19 @@
-# HP 12C Calculator
+# Calculadora HP 12C em HTML/CSS/JavaScript
 
-Projeto HTML/CSS/JavaScript para construção de uma calculadora simples com interface inspirada na HP 12C.
+Projeto web de uma calculadora inspirada na HP 12C, implementada com HTML, CSS e JavaScript puro.
+
+O objetivo é preservar a aparência de uma HP 12C simples e implementar o comportamento de cálculo usando notação polonesa reversa (RPN), sem frameworks e sem `eval`.
 
 ## Status
 
-Em desenvolvimento inicial.
+Em desenvolvimento inicial, com lógica RPN básica já funcional.
 
 Atualmente, o projeto possui:
 
-- interface estática da calculadora HP 12C;
+- interface visual da calculadora HP 12C;
+- cálculo RPN básico;
+- suporte a mouse e toque nos botões;
+- suporte básico a teclado para números, decimal, `ENTER`, `CLX` e operadores;
 - assets visuais organizados em `hp12c/`;
 - projeto original de referência preservado em `original/`;
 - backlog técnico em `TODO.md`;
@@ -41,6 +46,21 @@ Atualmente, o projeto possui:
 - `calculator_original.html`: calculadora original usada como referência visual/técnica.
 - `original/`: arquivos do projeto original preservados sem mistura com o novo projeto.
 
+## Funcionalidades
+
+- Entrada numérica.
+- Ponto decimal.
+- Pilha RPN com `ENTER`.
+- Operações `+`, `-`, `*` e `/`.
+- `CLX`.
+- `CHS`.
+- `STO` e `RCL`.
+- `1/x`.
+- `√x`.
+- `x↔y`.
+- `R↓`.
+- Exibição de `Error` para operações inválidas.
+
 ## Como executar
 
 ```bash
@@ -56,17 +76,20 @@ http://localhost:8000/calculator_hp12c.html
 
 ## Objetivo técnico
 
-Implementar uma calculadora comum, com operações básicas e skin inspirada na HP 12C.
+Implementar uma calculadora RPN simples, com skin inspirada na HP 12C.
 
-Escopo inicial:
+Escopo atual:
 
-- entrada numérica;
-- ponto decimal;
-- operações `+`, `-`, `*`, `/`;
-- resultado;
-- limpar visor;
-- troca de sinal;
-- suporte básico a teclado.
+- HTML/CSS/JS puro;
+- separação em model, view, controller e app;
+- estado interno controlado;
+- sem avaliação de expressões por texto;
+- layout centralizado com background baseado no projeto original.
+
+## Pendências
+
+- Melhorar responsividade da skin.
+- Implementar configuração de casas decimais no visor no padrão HP 12C.
 
 ## Referência
 

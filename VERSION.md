@@ -13,7 +13,7 @@
 
 | Versão | Data | Responsável | Tipo | Descrição |
 |---|---|---|---|---|
-| 0.1.0 | 2026-07-26 | Eduardo Bertassi | Reorganização estrutural | Separação entre projeto original e HP 12C; renomeação dos HTMLs; reorganização dos assets; criação do backlog técnico inicial; remoção da pasta `experiments/`. |
+| 0.1.0 | 2026-07-26 | Eduardo Bertassi | Implementação inicial | Separação entre projeto original e HP 12C; renomeação dos HTMLs; reorganização dos assets; remoção da pasta `experiments/`; criação de documentação; implementação inicial da calculadora HP 12C com lógica RPN em camadas model/view/controller. |
 
 ## Convenção de versionamento
 
