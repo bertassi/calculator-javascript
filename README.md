@@ -1,4 +1,4 @@
-# Calculadora HP 12C em HTML/CSS/JavaScript
+﻿# Calculadora HP 12C em HTML/CSS/JavaScript
 
 Projeto web de uma calculadora inspirada na HP 12C, implementada com HTML, CSS e JavaScript puro.
 
@@ -99,4 +99,4 @@ Pontos de atenção:
 
 ## Licença
 
-O repositório ainda não possui um arquivo de licença. Até que uma licença seja adicionada, o código e os assets permanecem protegidos pelos direitos autorais do autor e não devem ser considerados software de código aberto.
+Este projeto está licenciado sob a GNU General Public License v3.0 (GPLv3). Consulte `LICENSE` para os termos completos.
