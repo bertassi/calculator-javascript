@@ -1,16 +1,24 @@
-# HTML5/CSS3 Calculator
+# Calculadora HP 12C em HTML/CSS/JavaScript
 
-Experimentos de calculadora em HTML, CSS e JavaScript. O repositório combina uma calculadora funcional baseada em CalcSS3 com protótipos visuais de uma calculadora inspirada na HP 12C.
+Projeto web de uma calculadora inspirada na HP 12C, implementada com HTML, CSS e JavaScript puro.
 
-## Sobre o projeto
+O objetivo é preservar a aparência de uma HP 12C simples e implementar o comportamento de cálculo usando notação polonesa reversa (RPN), sem frameworks e sem `eval`.
 
-O projeto possui três páginas principais:
+## Status
 
-- `index.html`: calculadora funcional em JavaScript usando `CalcSS3.js`, `CalcSS3.css` e `index.css`;
-- `calculator_static.html`: protótipo estático da interface HP 12C;
-- `calculator_responsive.html`: protótipo responsivo da interface HP 12C.
+Em desenvolvimento inicial, com lógica RPN básica já funcional.
 
-Os protótipos da HP 12C usam imagens de botões em `img/` e estilos próprios em `css/style_a.css` e `css/style_b.css`.
+Atualmente, o projeto possui:
+
+- interface visual da calculadora HP 12C;
+- cálculo RPN básico;
+- suporte a mouse e toque nos botões;
+- suporte básico a teclado para números, decimal, `ENTER`, `CLX` e operadores;
+- operações como `+`, `-`, `*`, `/`, `CHS`, `STO`, `RCL`, `1/x`, `sqrt`, `x<>y` e rotação da pilha;
+- assets visuais organizados em `hp12c/`;
+- projeto original de referência preservado em `original/`;
+- backlog técnico em `TODO.md`;
+- controle de versionamento em `VERSION.md`.
 
 ## Tecnologias
 
@@ -18,52 +26,75 @@ Os protótipos da HP 12C usam imagens de botões em `img/` e estilos próprios e
 - CSS3;
 - JavaScript;
 - fonte local `Segment7Standard.otf`;
-- assets de imagem para botões da calculadora.
+- assets de imagem para botões e skin da calculadora.
 
 ## Como executar
 
 Nenhuma instalação ou build é necessária.
 
-Abra `index.html` diretamente no navegador para usar a calculadora funcional.
-
-Opcionalmente, use um servidor local:
+Abra `calculator_hp12c.html` diretamente no navegador ou use um servidor local:
 
 ```bash
 python -m http.server 8000
 ```
 
-Depois acesse [http://localhost:8000](http://localhost:8000).
+Depois acesse:
+
+```text
+http://localhost:8000/calculator_hp12c.html
+```
 
 ## Estrutura do projeto
 
 ```text
 calculator/
-|-- css/                       # Estilos dos protótipos HP 12C
-|-- font/                      # Fonte digital usada na interface
-|-- img/                       # Imagens dos botões e preview
-|-- src/                       # Arquivo ZIP original de referência
-|-- CalcSS3.css                # Estilos da calculadora funcional
-|-- CalcSS3.js                 # Lógica da calculadora funcional
-|-- calculator_responsive.html # Protótipo responsivo HP 12C
-|-- calculator_static.html     # Protótipo estático HP 12C
-|-- index.css                  # Estilos complementares da página principal
-|-- index.html                 # Entrada principal
+|-- calculator_hp12c.html       # Aplicação principal
+|-- calculator_original.html    # Calculadora original usada como referência
+|-- hp12c/
+|   |-- css/
+|   |   `-- style.css
+|   |-- font/
+|   |-- img/
+|   `-- js/
+|       |-- app.js
+|       |-- calculator-controller.js
+|       |-- calculator-model.js
+|       `-- calculator-view.js
+|-- original/                   # Arquivos do projeto original preservados
+|-- TODO.md
+|-- VERSION.md
 `-- README.md
 ```
 
+## Arquivos principais
+
+- `calculator_hp12c.html`: entrada principal da calculadora HP 12C.
+- `hp12c/css/style.css`: estilos e skin visual da HP 12C.
+- `hp12c/js/calculator-model.js`: estado RPN, pilha e operações da calculadora.
+- `hp12c/js/calculator-view.js`: integração com visor e botões.
+- `hp12c/js/calculator-controller.js`: eventos de mouse, toque e teclado.
+- `hp12c/js/app.js`: inicialização da aplicação.
+- `calculator_original.html`: versão original mantida como referência.
+- `original/`: arquivos originais preservados fora da implementação nova.
+
 ## Estado atual
 
-`index.html` é a versão funcional. As páginas `calculator_static.html` e `calculator_responsive.html` ainda são protótipos de interface e não implementam a lógica completa da HP 12C.
+`calculator_hp12c.html` é a versão principal em desenvolvimento. A implementação já cobre a base da experiência RPN, mas ainda não deve ser tratada como uma reprodução completa da HP 12C.
 
-Também há metadados genéricos nos protótipos, como descrições herdadas de outro projeto, que devem ser revisados antes de publicação.
+Pontos de atenção:
+
+- a responsividade da skin ainda precisa ser refinada;
+- a configuração de casas decimais no visor ainda está pendente;
+- as funções financeiras da HP 12C não fazem parte do escopo atual;
+- origem e licença dos assets e da implementação original ainda devem ser revisadas antes de publicação ampla.
 
 ## Próximos passos sugeridos
 
-- Concluir a lógica dos protótipos HP 12C;
-- remover ou substituir metadados genéricos dos HTMLs;
-- documentar quais operações são suportadas em cada versão;
-- adicionar testes manuais ou automatizados para operações básicas;
-- revisar origem e licença dos assets e da implementação CalcSS3;
+- Melhorar responsividade da interface;
+- implementar configuração de casas decimais;
+- documentar atalhos de teclado suportados;
+- adicionar testes para operações RPN básicas;
+- revisar acessibilidade dos botões e do visor;
 - publicar uma demonstração com GitHub Pages.
 
 ## Licença
