@@ -47,7 +47,7 @@ http://localhost:8000/calculator_hp12c.html
 ## Estrutura do projeto
 
 ```text
-calculator/
+calculator-javascript/
 |-- calculator_hp12c.html       # Aplicação principal
 |-- calculator_original.html    # Calculadora original usada como referência
 |-- hp12c/
@@ -66,16 +66,18 @@ calculator/
 `-- README.md
 ```
 
-## Arquivos principais
+## Arquivos Principais
 
-- `calculator_hp12c.html`: entrada principal da calculadora HP 12C.
-- `hp12c/css/style.css`: estilos e skin visual da HP 12C.
-- `hp12c/js/calculator-model.js`: estado RPN, pilha e operações da calculadora.
-- `hp12c/js/calculator-view.js`: integração com visor e botões.
-- `hp12c/js/calculator-controller.js`: eventos de mouse, toque e teclado.
-- `hp12c/js/app.js`: inicialização da aplicação.
-- `calculator_original.html`: versão original mantida como referência.
-- `original/`: arquivos originais preservados fora da implementação nova.
+| Arquivo | Função |
+| --- | --- |
+| `calculator_hp12c.html` | Entrada principal da calculadora HP 12C. |
+| `hp12c/css/style.css` | Estilos e skin visual da HP 12C. |
+| `hp12c/js/calculator-model.js` | Estado RPN, pilha e operações da calculadora. |
+| `hp12c/js/calculator-view.js` | Integração com visor e botões. |
+| `hp12c/js/calculator-controller.js` | Eventos de mouse, toque e teclado. |
+| `hp12c/js/app.js` | Inicialização da aplicação. |
+| `calculator_original.html` | Versão original mantida como referência. |
+| `original/` | Arquivos originais preservados fora da implementação nova. |
 
 ## Estado atual
 
@@ -88,7 +90,7 @@ Pontos de atenção:
 - as funções financeiras da HP 12C não fazem parte do escopo atual;
 - origem e licença dos assets e da implementação original ainda devem ser revisadas antes de publicação ampla.
 
-## Próximos passos sugeridos
+## Pendências
 
 - Melhorar responsividade da interface;
 - implementar configuração de casas decimais;
