@@ -1,104 +1,47 @@
-﻿# Calculadora HP 12C em HTML/CSS/JavaScript
+# Calculadora HP 12C em HTML/CSS/JavaScript
 
-Projeto web de uma calculadora inspirada na HP 12C, implementada com HTML, CSS e JavaScript puro.
+Calculadora web inspirada na HP 12C, com HTML, CSS e JavaScript puro. A implementação principal usa notação polonesa reversa (RPN), sem frameworks e sem `eval`. A calculadora CalcSS3 de referência também está preservada no repositório.
 
-O objetivo é preservar a aparência de uma HP 12C simples e implementar o comportamento de cálculo usando notação polonesa reversa (RPN), sem frameworks e sem `eval`.
-
-## Status
-
-Em desenvolvimento inicial, com lógica RPN básica já funcional.
-
-Atualmente, o projeto possui:
-
-- interface visual da calculadora HP 12C;
-- cálculo RPN básico;
-- suporte a mouse e toque nos botões;
-- suporte básico a teclado para números, decimal, `ENTER`, `CLX` e operadores;
-- operações como `+`, `-`, `*`, `/`, `CHS`, `STO`, `RCL`, `1/x`, `sqrt`, `x<>y` e rotação da pilha;
-- assets visuais organizados em `hp12c/`;
-- projeto original de referência preservado em `original/`;
-- backlog técnico em `TODO.md`;
-- controle de versionamento em `VERSION.md`.
-
-## Tecnologias
-
-- HTML;
-- CSS3;
-- JavaScript;
-- fonte local `Segment7Standard.otf`;
-- assets de imagem para botões e skin da calculadora.
+Para retomar o trabalho, consulte o [estado do projeto](control/STATUS.md).
 
 ## Como executar
 
-Nenhuma instalação ou build é necessária.
-
-Abra `calculator_hp12c.html` diretamente no navegador ou use um servidor local:
+Não é necessário instalar dependências nem fazer build. Abra [src/calculator_hp12c.html](src/calculator_hp12c.html) no navegador ou, na raiz do repositório, execute:
 
 ```bash
-python -m http.server 8000
+python3 -m http.server 8000 --directory src
 ```
 
-Depois acesse:
+Acesse <http://localhost:8000/calculator_hp12c.html>. A versão de referência fica em <http://localhost:8000/calculator_original.html>.
+
+## Uso
+
+Digite `2`, pressione `ENTER`, digite `3` e pressione `+`: o visor mostra `5`.
+
+A interface oferece operações RPN básicas (`+`, `-`, `*`, `/`, `ENTER`, `CLX`, decimal e `CHS`), memória (`STO`, `RCL`), inverso (`1/x`), raiz quadrada, troca de X e Y e rotação da pilha. Os botões recebem cliques/toques e há suporte básico a teclado. As funções financeiras da HP 12C estão fora do escopo; esta implementação não reproduz a calculadora completa.
+
+As regras de cálculo e os exemplos de referência estão em [specs/calculo.md](specs/calculo.md).
+
+## Estrutura
 
 ```text
-http://localhost:8000/calculator_hp12c.html
+README.md
+AGENTS.md
+CLAUDE.md
+LICENSE
+control/                     # Estado do trabalho e histórico
+specs/                       # Regras de cálculo e convenção de versões
+src/
+  calculator_hp12c.html       # Aplicação principal
+  calculator_original.html   # Calculadora CalcSS3 de referência
+  hp12c/
+    css/                     # Skin visual
+    font/                    # Fonte Segment7 e sua licença
+    img/                     # Imagens dos botões
+    js/                      # Model, view, controller e inicialização
+  original/                  # Código, estilos e arquivo ZIP da referência
 ```
 
-## Estrutura do projeto
+## Licenças
 
-```text
-calculator-javascript/
-|-- calculator_hp12c.html       # Aplicação principal
-|-- calculator_original.html    # Calculadora original usada como referência
-|-- hp12c/
-|   |-- css/
-|   |   `-- style.css
-|   |-- font/
-|   |-- img/
-|   `-- js/
-|       |-- app.js
-|       |-- calculator-controller.js
-|       |-- calculator-model.js
-|       `-- calculator-view.js
-|-- original/                   # Arquivos do projeto original preservados
-|-- TODO.md
-|-- VERSION.md
-`-- README.md
-```
-
-## Arquivos Principais
-
-| Arquivo | Função |
-| --- | --- |
-| `calculator_hp12c.html` | Entrada principal da calculadora HP 12C. |
-| `hp12c/css/style.css` | Estilos e skin visual da HP 12C. |
-| `hp12c/js/calculator-model.js` | Estado RPN, pilha e operações da calculadora. |
-| `hp12c/js/calculator-view.js` | Integração com visor e botões. |
-| `hp12c/js/calculator-controller.js` | Eventos de mouse, toque e teclado. |
-| `hp12c/js/app.js` | Inicialização da aplicação. |
-| `calculator_original.html` | Versão original mantida como referência. |
-| `original/` | Arquivos originais preservados fora da implementação nova. |
-
-## Estado atual
-
-`calculator_hp12c.html` é a versão principal em desenvolvimento. A implementação já cobre a base da experiência RPN, mas ainda não deve ser tratada como uma reprodução completa da HP 12C.
-
-Pontos de atenção:
-
-- a responsividade da skin ainda precisa ser refinada;
-- a configuração de casas decimais no visor ainda está pendente;
-- as funções financeiras da HP 12C não fazem parte do escopo atual;
-- origem e licença dos assets e da implementação original ainda devem ser revisadas antes de publicação ampla.
-
-## Pendências
-
-- Melhorar responsividade da interface;
-- implementar configuração de casas decimais;
-- documentar atalhos de teclado suportados;
-- adicionar testes para operações RPN básicas;
-- revisar acessibilidade dos botões e do visor;
-- publicar uma demonstração com GitHub Pages.
-
-## Licença
-
-Este projeto está licenciado sob a GNU General Public License v3.0 (GPLv3). Consulte `LICENSE` para os termos completos.
+O repositório contém a [GNU GPL v3](LICENSE). A fonte Segment7 tem sua própria [SIL Open Font License 1.1](src/hp12c/font/OFL.txt). O HTML da CalcSS3 identifica Peter Dematté como autor.
