@@ -4,6 +4,14 @@ Calculadora web inspirada na HP 12C, com HTML, CSS e JavaScript puro. A implemen
 
 Para retomar o trabalho, consulte o [estado do projeto](control/STATUS.md).
 
+## O que você aprende com este código
+
+- **Notação polonesa reversa (RPN) implementada do zero.** [calculator-model.js](src/hp12c/js/calculator-model.js) guarda uma pilha (`this.stack`) e um valor corrente (`this.x`); `ENTER` empilha, e um operador (`+`, `-`, `*`, `/`) consome o topo da pilha e o valor corrente para calcular. É um exemplo direto de como calculadoras HP funcionam por dentro, sem converter texto em expressão algébrica.
+- **Calculadora sem `eval`.** Em vez de montar uma string como `"2+3"` e avaliá-la, cada tecla altera diretamente o estado (`stack`, `x`, `input`, `entering`) e o visor é recalculado a partir desse estado. É a diferença entre "calculadora que interpreta texto" e "calculadora que processa estado", mais segura e mais fácil de testar.
+- **MVC também fora do mundo desktop.** O mesmo padrão do projeto Java aparece aqui em HTML/CSS/JS puro: o modelo não sabe que existe um botão na tela, a view (os elementos HTML) não sabe nada de aritmética, e o controller faz a ponte lendo o evento de teclado ou clique e chamando `model.handleKey(key)`.
+- **Por que `preventDefault()` e `stopPropagation()` não são a mesma coisa.** O projeto tinha um bug real de Enter duplicado: o botão ENTER focado tratava a tecla, e o mesmo evento, ao se propagar (bubbling) até o `document`, era tratado de novo por outro listener. `preventDefault()` evita a ação padrão do navegador, mas não impede que o evento continue subindo pela árvore — só `stopPropagation()` faz isso. É um exemplo concreto de um erro comum em código de interface com mais de um listener de teclado.
+- **Acessibilidade de teclado em elementos que não são `<button>`.** Os botões são `<td role="button" tabindex="0">`, então precisam responder a `Enter` e `Espaço` via `keydown`, imitando o comportamento nativo que um `<button>` já teria de graça. O código mostra o que é preciso reimplementar manualmente quando se usa outro elemento HTML com papel de botão.
+
 ## Como executar
 
 Não é preciso instalar dependências nem fazer build. Basta abrir [src/calculator_hp12c.html](src/calculator_hp12c.html) no navegador.

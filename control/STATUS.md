@@ -14,7 +14,7 @@
 | T-004 | Adicionar testes permanentes para operações RPN básicas (README anterior, “Pendências”; exemplos preservados em [specs/calculo.md](../specs/calculo.md#exemplos-de-referência)) | TODO | | | |
 | T-005 | Revisar acessibilidade dos botões e do visor (README anterior, “Pendências”; [HTML](../src/calculator_hp12c.html), células com `role="button"` e visor) | TODO | | | |
 | T-006 | Publicar demonstração com GitHub Pages (README anterior, “Pendências”; não há configuração de publicação no repositório) | TODO | | | |
-| T-007 | Corrigir processamento duplo de Enter quando um botão está focado (Diagnóstico da visita em 2026-11-21; reprodução descrita em “Débitos técnicos”) | TODO | | | |
+| T-007 | Corrigir processamento duplo de Enter quando um botão está focado (Diagnóstico da visita em 2026-11-21; reprodução descrita em “Débitos técnicos”) | FEITO | | | corrigido em 2026-12-12: `stopPropagation()` no listener de `keydown` do botão |
 
 ## Verificações pendentes
 
@@ -24,4 +24,4 @@
 
 ## Débitos técnicos
 
-- T-007: no [controller](../src/hp12c/js/calculator-controller.js), `bind` registra um `keydown` no botão e outro no documento. `preventDefault` não impede a propagação. Reprodução em Node com eventos simulados: inserir `2`, focar ENTER e enviar o mesmo `keydown` de Enter aos dois listeners resulta em duas entradas na pilha, quando [a regra de ENTER](../specs/calculo.md#modelo-de-cálculo) exige uma. O problema já existia antes da reorganização; a lógica foi preservada — fonte: [controller](../src/hp12c/js/calculator-controller.js), `bind`; reprodução em Node na visita em 2026-11-21; [regra de ENTER](../specs/calculo.md#modelo-de-cálculo).
+Nenhum no momento.
