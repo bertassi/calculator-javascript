@@ -14,6 +14,8 @@ Para retomar o trabalho, consulte o [estado do projeto](control/STATUS.md).
 
 ## Como executar
 
+A [demonstração online](https://bertassi.github.io/calculator-javascript/) está disponível no GitHub Pages.
+
 Não é preciso instalar dependências nem fazer build. Basta abrir [src/calculator_hp12c.html](src/calculator_hp12c.html) no navegador.
 
 Se preferir servir os arquivos por HTTP, instale o Python 3 (só para isso) e rode, na raiz do repositório:
@@ -30,7 +32,33 @@ Digite `2`, pressione `ENTER`, digite `3` e pressione `+`: o visor mostra `5`.
 
 A interface oferece operações RPN básicas (`+`, `-`, `*`, `/`, `ENTER`, `CLX`, decimal e `CHS`), memória (`STO`, `RCL`), inverso (`1/x`), raiz quadrada, troca de X e Y e rotação da pilha. Os botões respondem a cliques e toques, e o teclado também funciona de forma básica. As funções financeiras da HP 12C estão fora do escopo; esta implementação não reproduz a calculadora completa.
 
+A calculadora ajusta a escala ao espaço disponível. Seus controles têm nomes acessíveis, foco visível e ativação por teclado; o visor expõe as mudanças para tecnologias assistivas. A árvore de acessibilidade e o teclado foram conferidos no Chromium, e Eduardo confirmou que o teste com leitor de tela funcionou.
+
+Para estudar como a interface foi construída e propor uma calculadora mais completa, consulte [a interface com imagens](specs/INTERFACE_COM_IMAGENS.md), [o desafio HP 12C Platinum](specs/DESAFIO_HP12C_PLATINUM.md) e [o inventário inicial de funções](specs/FUNCOES_HP12C_PLATINUM.md).
+
+### Atalhos de teclado
+
+- `0`–`9`: dígitos; `.` ou `,`: ponto decimal.
+- `+`, `-`, `*` ou `x`/`X`, `/`: operações aritméticas.
+- `Enter`: ENTER; `Escape`, `Backspace` ou `c`/`C`: CLX (limpa o visor).
+- Com um botão em foco, `Enter` ou espaço aciona esse botão; nesse caso, `Enter` aciona o botão focado, não necessariamente a tecla ENTER da calculadora.
+- **Recurso oculto:** pressione `f` e depois um dígito de `0` a `9` para escolher quantas casas decimais mostrar nos resultados. Exemplo: `f` e `2` exibem o resultado 5 como `5.00`. A entrada em andamento continua aparecendo como foi digitada; a escolha dura até recarregar a página. Pressionar `f` novamente cancela o prefixo; outra tecla também o cancela e executa sua função normal.
+
+### Testes
+
+Com Node.js instalado, execute na raiz do projeto:
+
+```bash
+node --test tests/calculator-model.test.js
+```
+
+Os testes exercitam o modelo sem abrir o navegador; eles não substituem a verificação da interface.
+
 As regras de cálculo e os exemplos de referência estão em [specs/calculo.md](specs/calculo.md).
+
+## Como contribuir
+
+O passo a passo está em [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Estrutura
 
@@ -38,9 +66,12 @@ As regras de cálculo e os exemplos de referência estão em [specs/calculo.md](
 README.md
 AGENTS.md
 CLAUDE.md
+CONTRIBUTING.md
 LICENSE
 control/                     # estado do trabalho e histórico
 specs/                       # regras de cálculo e convenção de versões
+tests/                       # testes do modelo RPN
+.github/workflows/           # publicação da calculadora no GitHub Pages
 src/
   calculator_hp12c.html       # aplicação principal
   calculator_original.html   # calculadora CalcSS3 de referência
@@ -49,9 +80,10 @@ src/
     font/                    # fonte Segment7 e sua licença
     img/                     # imagens dos botões
     js/                      # modelo, visão, controlador e inicialização
+  hp12c-platinum/            # imagens e manual para o desafio didático
   original/                  # código, estilos e ZIP da referência
 ```
 
 ## Licenças
 
-O repositório contém a [GNU GPL v3](LICENSE). A fonte Segment7 tem sua própria [SIL Open Font License 1.1](src/hp12c/font/OFL.txt). A calculadora CalcSS3, usada como referência, é de Peter Dematté. O ZIP original (`src/original/CalcSS3-master.zip`) guarda o `LICENSE.md` dela, que vale para esse código.
+O repositório contém a [GNU GPL v3](LICENSE). A fonte Segment7 tem sua própria [SIL Open Font License 1.1](src/hp12c/font/OFL.txt). A calculadora CalcSS3, de Peter Dematté, é distribuída sob licença MIT; o aviso completo está em [src/original/LICENSE.md](src/original/LICENSE.md). A origem e a licença das imagens da skin HP ainda não foram confirmadas.

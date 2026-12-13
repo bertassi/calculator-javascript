@@ -1,3 +1,5 @@
+// CalcSS3 de Peter Dematté: implementação de referência preservada sob licença MIT.
+// Esta calculadora tem seu próprio estado e interface, independentes da versão HP.
 (function(window) {
 	'use strict';
 

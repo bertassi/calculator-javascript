@@ -1,26 +1,29 @@
 # Status
 
-## A conferir
+Orientação de execução e retomada: [plano de implementação](plano-implementacao.md). O andamento das tarefas permanece neste arquivo.
 
-- A origem e a licença das imagens da skin e da implementação CalcSS3 ainda precisam ser revisadas antes de publicação ampla. A fonte Segment7 possui licença própria em [OFL.txt](../src/hp12c/font/OFL.txt); isso não confirma os demais recursos — fonte: README anterior, seção “Estado atual”; [CalcSS3](../src/calculator_original.html), metadado de autoria; arquivo preservado em [src/original/](../src/original/).
+## Sequência de retomada acordada
+
+Retomar pelo primeiro item não concluído. A sequência é uma ordem de trabalho e não elimina verificações específicas pendentes.
+
+| Item | Trabalho | Estado |
+|---|---|---|
+| 1 | Documentar atalhos de teclado (T-003) | Concluído: README confrontado com controlador |
+| 2 | Verificar as duas páginas e recuperação após divisão por zero | Concluído: visual, cliques e teclado básico; toque emulado na HP. Corte da HP encaminhado ao item 5 |
+| 3 | Testes permanentes RPN (T-004) | Concluído: 14 testes do modelo passam com `node --test tests/calculator-model.test.js` |
+| 4 | Revisar licenças | Concluído no escopo solicitado: CalcSS3 MIT, licença extraída do ZIP; investigação da skin HP retirada a pedido de Eduardo |
+| 5 | Responsividade (T-001) | Concluído: Chromium, 1280×720, 375×667, 667×375 e 1920×1080; calculadora inteira e operação por cliques |
+| 6 | Acessibilidade (T-005) | Concluído: teclado e árvore de acessibilidade testados; Eduardo confirmou teste com leitor de tela |
+| 7 | Casas decimais (T-002) | Concluído: `f` + 0–9 pelo teclado, sem alterar a interface; testado no Chromium e no modelo |
+| 8 | Publicar demonstração (T-006) | Concluído: [demonstração](https://bertassi.github.io/calculator-javascript/), workflow executado e cálculo testado no navegador |
+| 9 | Apresentar funções Platinum | Concluído: mapa de funções e teclas disponível como apoio ao desafio; especificação completa dispensada por Eduardo |
+| 10 | Apresentar etapas do desafio Platinum | Concluído: roteiro incremental disponível; especificação completa dispensada por Eduardo |
 
 ## Tarefas abertas
 
 | id | título | estado | depende de | indispensável | evidência |
 |---|---|---|---|---|---|
-| T-001 | Melhorar a responsividade da skin para diferentes tamanhos de tela (Antigo TODO, “Pendente”; [skin](../src/hp12c/css/style.css), `.calculator` usa escala fixa de 0.62) | TODO | | | |
-| T-002 | Implementar configuração de casas decimais no visor (`f` + número) (Antigo TODO, “Pendente”; [modelo](../src/hp12c/js/calculator-model.js), `getDisplayValue` usa precisão fixa de 10 algarismos significativos) | TODO | | | |
-| T-003 | Documentar atalhos de teclado suportados (README anterior, “Pendências”; [controller](../src/hp12c/js/calculator-controller.js), `mapKeyboardKey` e `isSupportedKeyboardKey`) | TODO | | | |
-| T-004 | Adicionar testes permanentes para operações RPN básicas (README anterior, “Pendências”; exemplos preservados em [specs/calculo.md](../specs/calculo.md#exemplos-de-referência)) | TODO | | | |
-| T-005 | Revisar acessibilidade dos botões e do visor (README anterior, “Pendências”; [HTML](../src/calculator_hp12c.html), células com `role="button"` e visor) | TODO | | | |
-| T-006 | Publicar demonstração com GitHub Pages (README anterior, “Pendências”; não há configuração de publicação no repositório) | TODO | | | |
 | T-007 | Corrigir processamento duplo de Enter quando um botão está focado (Diagnóstico da visita em 2026-11-21; reprodução descrita em “Débitos técnicos”) | FEITO | | | corrigido em 2026-12-12: `stopPropagation()` no listener de `keydown` do botão |
-
-## Verificações pendentes
-
-- Validar visualmente as duas páginas no navegador após a reorganização, incluindo cliques/toques, foco, teclado e renderização dos recursos. A visita verificou sintaxe, recursos locais e os nove cenários RPN no modelo; não executou um navegador. O antigo TODO registrava validação visual apenas para a escala então usada — fonte: antigo TODO, validação visual; verificações da visita em 2026-11-21.
-- Conferir responsividade em diferentes tamanhos de tela e acessibilidade do visor/botões. A escala fixa, isoladamente, não comprova defeito visual — fonte: pendências migradas do README e do TODO; tarefas T-001 e T-005.
-- Conferir na interface a recuperação após divisão por zero. O resultado `Error` foi confirmado no modelo; o exemplo de [specs/calculo.md](../specs/calculo.md#exemplos-de-referência) também exige que a interface continue funcionando — fonte: [specs/calculo.md](../specs/calculo.md#exemplos-de-referência); verificação do modelo na visita em 2026-11-21.
 
 ## Débitos técnicos
 
