@@ -51,6 +51,8 @@
     CalculatorModel.prototype.inputDot = function () {
         if (!this.entering) {
             this.input = '0.';
+            // Uma nova entrada decimal começa em zero, inclusive para operações imediatas.
+            this.x = 0;
         } else if (!this.input.includes('.')) {
             this.input += '.';
         }

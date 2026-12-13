@@ -1,6 +1,6 @@
 # Plano de implementação
 
-Este plano descreve como concluir as pendências existentes em [STATUS.md](STATUS.md). O STATUS é a fonte de verdade para o andamento e a sequência acordada; as seções abaixo detalham as tarefas e não alteram as dependências. Não há tarefas marcadas como indispensáveis.
+Este plano registra as etapas que orientaram o trabalho já concluído. O [STATUS.md](STATUS.md) é a fonte de verdade para o andamento; os passos abaixo preservam o contexto da implementação e não constituem novas pendências.
 
 ## Retomada
 
@@ -28,7 +28,7 @@ A aplicação principal é `src/calculator_hp12c.html`, em HTML, CSS e JavaScrip
 
 ### 3. Responsividade — T-001
 
-- Examinar `src/hp12c/css/style.css`, em especial a escala fixa de `.calculator`, o tamanho intrínseco da tabela e o posicionamento do visor. Adaptar a apresentação ao espaço disponível sem alterar as operações ou desalinhar imagens, visor e áreas clicáveis.
+- Examinar `src/hp12c/css/style.css`, em especial a antiga escala fixa de `.calculator`, o tamanho intrínseco da tabela e o posicionamento do visor. Adaptar a apresentação ao espaço disponível sem alterar as operações ou desalinhar imagens, visor e áreas clicáveis.
 - Conferir pelo menos uma janela de desktop, uma viewport estreita de celular e uma orientação horizontal; incluir uma tela curta. Verificar conteúdo acessível sem corte, foco visível e alinhamento dos pontos de clique, registrando medidas e limitações observadas.
 - Aceite: calculadora utilizável nos tamanhos verificados, sem corte de controles ou rolagem horizontal desnecessária; testes de cálculo continuam passando. Decidir com Eduardo caso preservar legibilidade exija compromisso de layout relevante.
 

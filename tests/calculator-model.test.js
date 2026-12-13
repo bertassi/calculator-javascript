@@ -57,3 +57,16 @@ test('entrada e erro não são ocultados pela formatação', () => {
     ['enter', '0', '/'].forEach(key => model.handleKey(key));
     assert.equal(model.getDisplayValue(), 'Error');
 });
+
+// A entrada iniciada por ponto deve substituir o valor anterior também em operações unárias.
+test('ponto após ENTER inicia uma nova entrada em zero', () => {
+    const model = new window.CalculatorModel();
+    ['9', 'enter', '.', 'sqrt'].forEach(key => model.handleKey(key));
+    assert.equal(model.getDisplayValue(), '0');
+});
+
+test('armazenar uma entrada iniciada por ponto guarda zero', () => {
+    const model = new window.CalculatorModel();
+    ['9', 'enter', '.', 'sto', 'clx', 'rcl'].forEach(key => model.handleKey(key));
+    assert.equal(model.getDisplayValue(), '0');
+});

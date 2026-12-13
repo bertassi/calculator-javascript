@@ -2,6 +2,14 @@
 
 ## 2026-12-13
 
+### Verificação de coerência
+
+**Mudou:** retirada tarefa concluída da seção de tarefas abertas; plano identificado como registro do trabalho concluído; texto didático alinhado ao status e à decisão sobre a skin. Corrigidos entrada decimal após ENTER e cancelamento do prefixo `f` ao acionar botão focado.
+
+**Conferido:** duas rodadas sobre status, plano, README, especificações, código principal e publicação; 16 testes do modelo, sintaxe dos scripts, caminhos Markdown e dois cenários no Chromium. Não houve auditoria integral do código CalcSS3 nem dos recursos binários.
+
+**Divergências:** nenhuma remanescente nos pontos conferidos.
+
 ### Validação com leitor de tela
 
 **Mudou:** encerrada a verificação pendente de acessibilidade.

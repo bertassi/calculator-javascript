@@ -49,6 +49,8 @@
             key.addEventListener('keydown', (event) => {
                 if (event.key === 'Enter' || event.key === ' ') {
                     event.preventDefault();
+                    // A ativação de um botão focado também cancela o prefixo pendente.
+                    this.awaitingPrecision = false;
                     // Sem isto, o listener do documento processaria o mesmo Enter de novo.
                     event.stopPropagation();
                     this.handleKey(key.dataset.key);

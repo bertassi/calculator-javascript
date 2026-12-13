@@ -48,8 +48,8 @@ Essa escolha permite mostrar valores diferentes usando a mesma imagem de fundo. 
 4. No modelo, encontre `handleKey` e `inputDigit`. Siga o caminho que altera `input` e `x`.
 5. Na visão, encontre `render` e observe como o texto chega ao visor.
 
-Para conferir no navegador, recarregue a página e clique em `7` e depois em `2`: o visor deve mostrar `72`. Tente também navegar com `Tab` até uma tecla e acioná-la com `Enter` ou espaço. O projeto ainda tem uma revisão de acessibilidade pendente; esses testes isolados não comprovam acessibilidade completa.
+Para conferir no navegador, recarregue a página e clique em `7` e depois em `2`: o visor deve mostrar `72`. Tente também navegar com `Tab` até uma tecla e acioná-la com `Enter` ou espaço. A revisão de acessibilidade e o teste com leitor de tela foram concluídos; esses testes isolados não comprovam acessibilidade completa.
 
 ## Limites e próximos passos
 
-Esta implementação ensina a combinar imagens com elementos e eventos da web. Não demonstra como fotografar, recortar ou produzir os arquivos originais das imagens: sua origem e licença ainda precisam ser verificadas antes de publicação ampla. As regras de cálculo e os exemplos RPN estão em [calculo.md](calculo.md).
+Esta implementação ensina a combinar imagens com elementos e eventos da web. Não demonstra como fotografar, recortar ou produzir os arquivos originais das imagens. As regras de cálculo e os exemplos RPN estão em [calculo.md](calculo.md).
