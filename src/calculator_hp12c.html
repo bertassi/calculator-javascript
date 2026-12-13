@@ -14,10 +14,12 @@
     </head>
     <body>
         <main class="page-shell">
-            <table class="calculator" cellspacing="0" cellpadding="0">
+            <!-- Cada célula usa uma imagem no CSS; data-key conecta a tecla ao controlador. -->
+            <table class="calculator" role="presentation" cellspacing="0" cellpadding="0">
                 <tr>
                     <td id="top" colspan="5">
-                        <label id="visor" for="visor">0</label>
+                        <!-- O visor anuncia mudanças sem interromper a leitura em andamento. -->
+                        <output id="visor" aria-label="Calculator display" aria-live="polite" aria-atomic="true">0</output>
                     </td>
                 </tr>
                 <tr class="first_row">
@@ -56,6 +58,7 @@
                 </tr>
             </table>
         </main>
+        <!-- Carregamos as partes antes de app.js, que cria e conecta os objetos. -->
         <script src="./hp12c/js/calculator-model.js"></script>
         <script src="./hp12c/js/calculator-view.js"></script>
         <script src="./hp12c/js/calculator-controller.js"></script>
